@@ -1,0 +1,89 @@
+@import url(https://fonts.googleapis.com/css?family=Inter:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+
+:root {
+    --bg: #111114;
+    --panel: #1F222A;
+    --text: #FAF9F5;
+    --text-soft: #C2C5CC;
+    --input-bg: #30302E;
+    --button-bg: #1D2532;
+    --border: #00FFC6;
+    --border-soft: rgba(0, 255, 198, 0.15);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    max-height: 100vh;
+    display: flex;
+    justify-content: center;
+
+    background-color: var(--bg);
+    font-family: "Inter", sans-serif;
+    color: var(--text);
+}
+
+.container-tracker{
+    margin-top: 2rem;
+    padding: 1.4rem 3rem;
+    
+
+    background-color: var(--panel);
+    border: 1px solid var(--border-soft);
+    border-radius: 1rem;
+}
+
+.title{
+    color: var(--text);
+    font-weight: 600;
+}
+
+.container-input{
+    margin-top: .8rem;
+    margin-bottom: .2rem;
+}
+
+input{
+    width: 15rem;
+    height: 2.5rem;
+    padding: 0.8rem 0.75rem;
+    font-size: 1rem;
+    border-radius: .75rem;
+
+    background-color: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border-soft);
+}
+
+#add-btn{
+    margin-left: .5rem;
+    height: 2.5rem;
+    width: 4.5rem;
+
+    border-radius: .75rem;
+    background-color: var(--button-bg);
+    color: var(--text-soft);
+    border: 1px solid var(--border-soft);
+    font-weight: 600;
+}
+
+#add-btn:hover{
+    border-color: var(--border);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.habit{
+    display: flex;
+    margin-top: 2rem;
+    height: 40px;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid var(--border-soft);
+    border-color: var(--border-soft);
+    color: var(--text);
+}
