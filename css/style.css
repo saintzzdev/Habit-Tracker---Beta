@@ -7,6 +7,7 @@
     --text-soft: #C2C5CC;
     --input-bg: #30302E;
     --button-bg: #1D2532;
+    --buttonDL-bg: #EF4444;
     --border: #00FFC6;
     --border-soft: rgba(0, 255, 198, 0.15);
 }
@@ -28,8 +29,10 @@ body{
 }
 
 .container-tracker{
-    margin-top: 2rem;
-    padding: 1.4rem 3rem;
+    max-width: 600px;
+    width: 100%;
+    margin-top: 4rem;
+    padding: 1.4rem 5rem;
     
 
     background-color: var(--panel);
@@ -48,7 +51,7 @@ body{
 }
 
 input{
-    width: 15rem;
+    width: 22rem;
     height: 2.5rem;
     padding: 0.8rem 0.75rem;
     font-size: 1rem;
@@ -79,11 +82,40 @@ input{
 
 .habit{
     display: flex;
-    margin-top: 2rem;
-    height: 40px;
     align-items: center;
-    gap: 1rem;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: 500px;
+    margin: 1.5rem 0;
+    padding: 0.9rem 1.5rem;
+    height: 60px;
+    font-size: 15px;
+    
+   
+
+    border-radius: .5rem;
     border: 1px solid var(--border-soft);
     border-color: var(--border-soft);
     color: var(--text);
+    background-color: var(--panel);
+}
+
+.delete-btn{
+    height: 2.5rem;
+    width: 4.5rem;
+
+    border-radius: .75rem;
+    background-color: var(--button-bg);
+    color: var(--text-soft);
+    border: 1px solid var(--border-soft);
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.delete-btn:hover{
+    background-color: var(--buttonDL-bg);
+    border-color: var(--text-soft);
+    color: var(--text);
+    cursor: pointer;
 }
