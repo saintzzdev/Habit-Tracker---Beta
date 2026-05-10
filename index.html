@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont/tabler-icons.min.css" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="favicon_io/site.webmanifest">
+   
     <title>Habit Tracker</title>
 </head>
 <body>
@@ -11,7 +17,12 @@
     <div class="container-tracker">
         
         <div class="container-title">
+            <p id="date">Friday 05 </p>
             <h1 class="title">Habit Tracker</h1>
+            <div class="habit-done">
+                <p>Day Progress</p>
+                <p id="habit-count"></p>
+            </div>
         </div>
 
         <div class="container-input">
@@ -22,7 +33,8 @@
         <ul id="habit-list">
             <!-- <li class="habit">
                 <p>Ejercicio Calistenia</p>
-                <button id="delete-btn">Delete</button>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
             </li> -->
         </ul>
     </div>

@@ -1,11 +1,52 @@
-// Seleccionar los elementos que se van a necesitar.
+// config elements.
 
 const inputHabit = document.getElementById('input-habit');
 const addBtn = document.getElementById('add-btn');
 const habitList = document.getElementById('habit-list');
+const date = document.querySelector('#date');
+const habitCount = document.querySelector('#habit-count');
+
 
 addBtn.addEventListener('click', addHabit);
 
+
+//Date config.
+const today = new Date();
+const todayFormat = today.toLocaleDateString('en-US', {
+    weekday: 'long',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric'
+});
+
+const dateSplit = todayFormat.split(',');
+console.log(dateSplit);
+
+date.textContent = `${dateSplit[0]} ${dateSplit[1]}, ${dateSplit[2]}`;
+
+
+
+// Progress counter congfig
+
+function updateProgress(){
+    const total = document.querySelectorAll('.habit').length;
+     const done = document.querySelectorAll('.habit.completed').length;
+
+    if (done < 3 && total < 3) {
+        habitCount.style.color = '#EF4444';        
+    } else if (done >= 3 && done < total) {
+        habitCount.style.color = '#F97316';        
+    } else if (done === total && total > 0) {
+        habitCount.style.color = '#17c707';
+    }
+
+    habitCount.textContent = `${done} / ${total}`;
+
+}
+
+
+
+// add Habit function
 function addHabit(){
     const habitName = inputHabit.value.trim();
 
@@ -15,17 +56,40 @@ function addHabit(){
 
     const createLi = document.createElement('li');
     createLi.classList.add('habit');
+
     createLi.innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" 
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" 
+    stroke-linecap="round" stroke-linejoin="round" 
+    class="lucide lucide-circle-check-icon lucide-circle-check"><circle 
+    cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+    </svg>
         <p>${habitName}</p>
-        <button class="delete-btn">Delete</button>
+        <button class="ti ti-edit"></button>
+        <button class="ti ti-trash"></button>
     `;
 
     habitList.appendChild(createLi);
     inputHabit.value = '';
 
-    habitList.addEventListener('click', function(e){
-        if(e.target.classList.contains('delete-btn')){
-            e.target.closest('li').remove();
-        };
-    });
+    updateProgress(); // Update Progress Count
+
 }
+
+habitList.addEventListener('click', function(e){
+        if(e.target.classList.contains('ti-trash')){
+            e.target.closest('li').remove();
+            
+            updateProgress(); // Update Progress Count
+        };
+
+
+        if(e.target.closest('svg')){
+            const li = e.target.closest('li')
+            li.classList.toggle('completed')
+            
+            updateProgress(); // Update Progress Count
+        }
+    });
+
+updateProgress();
