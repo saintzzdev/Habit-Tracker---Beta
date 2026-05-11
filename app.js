@@ -5,6 +5,8 @@ const addBtn = document.getElementById('add-btn');
 const habitList = document.getElementById('habit-list');
 const date = document.querySelector('#date');
 const habitCount = document.querySelector('#habit-count');
+const colorPicker = document.querySelector('#input-color');
+
 
 
 addBtn.addEventListener('click', addHabit);
@@ -49,6 +51,8 @@ function updateProgress(){
 // add Habit function
 function addHabit(){
     const habitName = inputHabit.value.trim();
+    const color = colorPicker.value; // color value from input
+
 
     if(!habitName){
         return alert('ENTER AN HABIT.');
@@ -56,6 +60,7 @@ function addHabit(){
 
     const createLi = document.createElement('li');
     createLi.classList.add('habit');
+    createLi.style.borderLeft = `4px solid ${color}`;
 
     createLi.innerHTML = `
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" 
@@ -71,25 +76,44 @@ function addHabit(){
 
     habitList.appendChild(createLi);
     inputHabit.value = '';
-
     updateProgress(); // Update Progress Count
 
 }
 
 habitList.addEventListener('click', function(e){
+    // Delete.
         if(e.target.classList.contains('ti-trash')){
             e.target.closest('li').remove();
-            
             updateProgress(); // Update Progress Count
         };
 
-
+    // Completed.
         if(e.target.closest('svg')){
             const li = e.target.closest('li')
             li.classList.toggle('completed')
-            
             updateProgress(); // Update Progress Count
         }
+
+    // Edit.
+        if(e.target.closest('.ti-edit')){
+            const habitLi = e.target.closest('li');
+            const p = habitLi.querySelector('p');
+
+            const createInput = document.createElement('input');
+            createInput.type = 'text';
+            createInput.value = p.textContent;
+
+            habitLi.replaceChild(createInput, p);
+            createInput.focus();
+
+            createInput.addEventListener('keydown', function(e){
+                if(e.key === 'Enter'){
+                    const newP = document.createElement('p');
+                    newP.textContent = createInput.value.trim();
+                    habitLi.replaceChild(newP, createInput);
+                }
+            }
+        )};
     });
 
 updateProgress();

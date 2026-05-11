@@ -31,7 +31,7 @@ body{
 }
 
 .container-tracker{
-    max-width: 600px;
+    max-width: 700px;
     width: 100%;
     margin-top: 4rem;
     padding: 1.4rem 5rem;
@@ -77,9 +77,12 @@ body{
 .container-input{
     margin-top: .8rem;
     margin-bottom: .2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
-input{
+#input-habit{
     width: 22rem;
     height: 2.5rem;
     padding: 0.8rem 0.75rem;
@@ -89,6 +92,26 @@ input{
     background-color: var(--input-bg);
     color: var(--text);
     border: 1px solid var(--border-soft);
+}
+
+#input-color{
+    width: 3rem;
+    height: 2.5rem;
+    border-radius: .2rem;
+
+    background-color: var(--button-bg);
+    color: var(--text);
+    border: 1px solid var(--border-soft);
+}
+
+#add-btn{
+    height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: .75rem;
+    background-color: var(--button-bg);
+    color: var(--text);
+    border: 1px solid var(--border-soft);
+    cursor: pointer;
 }
 
 #add-btn{
@@ -135,6 +158,18 @@ input{
     flex: 1;
     margin: 0;
     text-align: left;
+}
+
+.habit input{
+    flex: 1;
+    margin: 0;
+    text-align: left;
+    background-color: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border-soft);
+    border-radius: .5rem;
+    padding: 0.5rem;
+    font-size: 15px;
 }
 
 .ti-edit{
