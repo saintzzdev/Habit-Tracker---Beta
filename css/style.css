@@ -21,9 +21,11 @@
 }
 
 body{
-    max-height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
+    align-items: flex-start;
+    padding: 1rem 0;
 
     background-color: var(--bg);
     font-family: "Inter", sans-serif;
@@ -31,11 +33,10 @@ body{
 }
 
 .container-tracker{
-    max-width: 700px;
+    max-width: min(700px, calc(100vw - 2rem));
     width: 100%;
-    margin-top: 4rem;
-    padding: 1.4rem 5rem;
-    
+    margin: 4rem auto 0;
+    padding: 1.4rem 2rem;
 
     background-color: var(--panel); 
     border: 1px solid var(--border-soft);
@@ -79,11 +80,15 @@ body{
     margin-bottom: .2rem;
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
+    flex-wrap: wrap;
 }
 
 #input-habit{
+    flex: 1 1 22rem;
+    min-width: 0;
     width: 22rem;
+    max-width: 100%;
     height: 2.5rem;
     padding: 0.8rem 0.75rem;
     font-size: 1rem;
@@ -95,9 +100,9 @@ body{
 }
 
 #input-color{
-    width: 3rem;
+    width: 4rem;
     height: 2.5rem;
-    border-radius: .2rem;
+    border-radius: .35rem;
 
     background-color: var(--button-bg);
     color: var(--text);
@@ -117,7 +122,11 @@ body{
 #add-btn{
     margin-left: .5rem;
     height: 2.5rem;
-    width: 4.5rem;
+    width: 5.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 
     border-radius: .75rem;
     background-color: var(--button-bg);
@@ -140,7 +149,7 @@ body{
 
     width: 100%;
     max-width: 500px;
-    margin: 1.5rem 0;
+    margin: 1.5rem auto;
     padding: 0.9rem 1.5rem;
     height: 60px;
     font-size: 15px;
@@ -155,13 +164,15 @@ body{
     
 }
 .habit p{
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
     margin: 0;
     text-align: left;
 }
 
 .habit input{
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
     margin: 0;
     text-align: left;
     background-color: var(--input-bg);
@@ -227,4 +238,128 @@ body{
     text-decoration: line-through;
     color: var(--habit-done);
     transition: color 0.3s ease-in-out;
+}
+
+/* Responsive for modern tablets and phones */
+@media (max-width: 1024px) {
+    .container-tracker {
+        max-width: 100%;
+        padding: 1.6rem 1.5rem;
+    }
+
+    .habit-done {
+        padding: 1rem 1rem;
+        gap: 0.75rem;
+    }
+
+    .container-input {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    #input-habit {
+        flex: 1 1 auto;
+        width: auto;
+        max-width: none;
+    }
+
+    #input-color,
+    #add-btn {
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    .habit {
+        flex-wrap: nowrap;
+        padding: 1rem;
+        gap: 0.5rem;
+        height: auto;
+    }
+
+    .habit p,
+    .habit input {
+        width: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .habit input {
+        font-size: 0.95rem;
+    }
+
+    .ti-edit,
+    .ti-trash {
+        width: 2.5rem;
+        flex: 0 0 auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .container-tracker {
+        margin: 1.25rem auto;
+        padding: 1rem 0.9rem;
+        border-radius: 1rem;
+    }
+
+    #date {
+        font-size: 0.9rem;
+    }
+
+    .title {
+        font-size: 1.75rem;
+    }
+
+    .habit-done {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.9rem 1rem;
+    }
+
+    .container-input {
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+
+    #input-habit {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    #input-habit,
+    #input-color,
+    #add-btn {
+        height: 3rem;
+    }
+
+    #input-color,
+    #add-btn {
+        width: 5.5rem;
+        border-radius: 0.75rem;
+        flex: 0 0 auto;
+    }
+
+    #add-btn {
+        margin-left: 0;
+    }
+
+    .habit {
+        padding: 0.85rem;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+
+    .habit p,
+    .habit input {
+        width: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .ti-edit,
+    .ti-trash {
+        width: 2.5rem;
+        flex: 0 0 auto;
+    }
 }
